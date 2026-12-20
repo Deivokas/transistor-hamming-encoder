@@ -1,0 +1,19 @@
+/* P29: discrete-transistor Hamming(7,4) encoder test harness
+ *   G1: X1 = d1 ^ d4   G2: p1 = X1 ^ d2   G3: p2 = X1 ^ d3
+ *   G4: X4 = d2 ^ d3   G5: p3 = X4 ^ d4
+ * Data outputs (STM32 drives):        Parity inputs (STM32 reads):
+ *   d1 D10 PD14   d2 D8 PF12            p1 D7 PF13
+ *   d3 D12 PA6    d4 D9 PD15            p2 D6 PE9
+ *                                       p3 D5 PE11
+ */
+/ {
+	zephyr,user {
+		d1-gpios = <&gpiod 14 GPIO_ACTIVE_HIGH>;
+		d2-gpios = <&gpiof 12 GPIO_ACTIVE_HIGH>;
+		d3-gpios = <&gpioa 6  GPIO_ACTIVE_HIGH>;
+		d4-gpios = <&gpiod 15 GPIO_ACTIVE_HIGH>;
+		p1-gpios = <&gpiof 13 GPIO_ACTIVE_HIGH>;
+		p2-gpios = <&gpioe 9  GPIO_ACTIVE_HIGH>;
+		p3-gpios = <&gpioe 11 GPIO_ACTIVE_HIGH>;
+	};
+};
