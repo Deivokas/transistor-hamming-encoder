@@ -58,6 +58,11 @@ The parity inputs use the STM32's internal pull-downs, so parity outputs that ar
 This lets the circuit be tested gate by gate while it is being assembled. Pin assignments live in
 `boards/nucleo_f767zi.overlay`.
 
+## Schematic
+
+KiCad 9 project in [`hardware/`](hardware/) · [schematic PDF](docs/hamming_encoder.pdf).
+ERC clean: 0 errors, 0 warnings.
+
 ## Test harness (Zephyr shell)
 
 Connect to the board's serial console (`picocom -b 115200 /dev/ttyACM0`) and use:
