@@ -60,10 +60,10 @@ This lets the circuit be tested gate by gate while it is being assembled. Pin as
 
 ## Schematic
 
-![Schematic](docs/hamming_encoder.svg)
+## Schematic
 
-KiCad 9 project in [`hardware/`](hardware/) · [schematic PDF](docs/hamming_encoder.pdf).
-ERC clean: 0 errors, 0 warnings.
+KiCad 9 project in [hardware/](hardware/), [schematic PDF](docs/hamming_encoder.pdf).
+ERC: 0 errors, 0 warnings.
 
 ## Test harness (Zephyr shell)
 
