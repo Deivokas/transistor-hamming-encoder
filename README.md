@@ -102,15 +102,15 @@ d1 d2 d3 d4 | p1 p2 p3 got | p1 p2 p3 exp |
 ENCODER OK: 16/16 data words correct (checked parities: 123)
 ```
 
-## Debugging notes
+## Debugging
 
-**Weak logic 0.** One output measured **1.32 V** where a logic 0 was expected. The STM32F7's input-low
+Weak logical 0, when one output measured **1.32 V** where a logic 0 was expected. The STM32F7's input-low
 threshold is 0.3 × V<sub>DD</sub> ≈ 1.0 V, so 1.32 V sits in the undefined region between 0 and 1, and the
-pin could read either value. The node was not being pulled down firmly enough against leakage and the
-loading of the following stage. Adding a **1 kΩ pull-down** brought the low level to **0.23 V**, a clean
-logic 0 with good margin.
+pin could read either value. The node wasn't being pulled down firmly enough against leakage and the
+loading of the following stage. Adding a 1 kΩ pull-down brought the low level to 0.23 V, which is a needed
+logical 0.
 
-**Missing wire, found by half-splitting.** One parity failed for a subset of inputs. Instead of checking every
+A missing wire was found by half-splitting: one parity failed for a subset of inputs and instead of checking every
 connection, the signal was traced from the middle of the chain outwards with `hamming set` holding the inputs:
 d4 arrived correctly, the far end of the base resistor did not, X4 was correct, and G5's input was wrong. The
 fault lay between those last two points, a missing breadboard wire. Each measurement halved the search space.
