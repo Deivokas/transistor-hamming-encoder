@@ -126,10 +126,3 @@ west flash
 | `prj.conf` | enables GPIO and the Zephyr shell |
 | `CMakeLists.txt` | Zephyr application build file |
 
-## What this project demonstrates
-
-- Digital logic built from transistor-level analog behaviour, including the cases where it is not ideal
-  (weak logic levels, loading between stages)
-- Exhaustive hardware verification against a software reference model, the same idea as an FPGA testbench
-  or a production-test fixture
-- Systematic fault-finding: measuring logic levels against thresholds and half-splitting a signal chain
