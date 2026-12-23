@@ -1,0 +1,8 @@
+# KiCad temporary / personal files
+hardware/*-backups/
+hardware/#auto_saved_files#
+hardware/_autosave-*
+hardware/~*.lck
+hardware/*.lck
+hardware/*.kicad_prl
+hardware/fp-info-cache
