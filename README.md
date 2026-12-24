@@ -115,6 +115,23 @@ connection, the signal was traced from the middle of the chain outwards with `ha
 d4 arrived correctly, the far end of the base resistor did not, X4 was correct, and G5's input was wrong. The
 fault lay between those last two points, a missing breadboard wire. Each measurement halved the search space.
 
+## Simulation (KiCad 9 / ngspice)
+
+A copy of the schematic in [`hardware/sim/`](hardware/sim/) drives d1-d4 with ideal sources and solves
+the DC operating point. S8550 modelled as a Gummel-Poon PNP with β = 200 (other parameters default).
+
+| Case | X4 pull-down | X4 simulated | X4 measured |
+|---|---|---|---|
+| d = 0 1 1 1 | 10 kΩ | **1.270 V** | 1.32 V |
+| d = 0 0 0 1 | 10 kΩ | 0.871 V | - |
+| d = 0 0 0 1 | 1 kΩ | **0.230 V** | 0.23 V |
+
+The weak 0 comes from G5's Q10: with d4 = 1 its base current (127 µA) flows back into X4 through R14 and
+then through the pull-down. The level depends on the input pattern: with d2 = d3 = 0, G4's own transistors
+forward-bias their collector-base junctions and clamp X4 to ~0.87 V; with d2 = d3 = 1 there is no clamp.
+A 1 kΩ pull-down keeps X4 below 0.25 V in all cases, well under the STM32 input-low threshold (~1.0 V),
+at the cost of extra input current.
+
 ## Building
 
 Requires a Zephyr workspace with `west`.
