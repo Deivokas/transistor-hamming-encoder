@@ -6,3 +6,9 @@ hardware/~*.lck
 hardware/*.lck
 hardware/*.kicad_prl
 hardware/fp-info-cache
+# KiCad temporary files in any subfolder
+**/*-backups/
+**/#auto_saved_files#
+**/*.lck
+**/*.kicad_prl
+**/fp-info-cache
